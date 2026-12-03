@@ -557,6 +557,15 @@
     .project-head{grid-template-columns:1fr; align-items:start;}
     .project-tag{justify-self:start;}
   }
+  /* ---------- Compact work layout (desktop) ---------- */
+  @media (min-width:901px){
+    .project{display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:44px; align-items:start; margin-bottom:64px;}
+    .project-info{position:sticky; top:40px;}
+    .project-info .project-head{grid-template-columns:1fr; gap:12px; margin-bottom:16px;}
+    .project-info .project-tag{justify-self:start;}
+    .project-info .project-desc{margin-bottom:0;}
+    .project-gallery{min-width:0;}
+  }
 </style>
 </head>
 <body>
@@ -672,6 +681,7 @@
 
       <!-- Project 1: PegiHepi -->
       <div class="project">
+        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">PegiHepi</h3>
@@ -680,16 +690,20 @@
           <div class="project-tag">Social Media</div>
         </div>
         <p class="project-desc">PegiHepi is an Indonesia-based travel insurance company. I built a social media design case study focused on audience engagement and strict visual consistency, communicating the brand's core promise of safety and peace of mind.</p>
+        </div>
+        <div class="project-gallery">
         <div class="project-media" style="margin-bottom:14px;">
           <img loading="lazy" decoding="async" src="images/img-02.jpg" alt="PegiHepi social media project cover">
         </div>
         <div class="project-media pegi-grid">
           <img loading="lazy" decoding="async" src="images/img-03.jpg" alt="PegiHepi social media content grid">
         </div>
+        </div>
       </div>
 
       <!-- Project 2: Modygo Creative -->
       <div class="project">
+        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">Modygo Creative</h3>
@@ -698,15 +712,19 @@
           <div class="project-tag">Branding + Social</div>
         </div>
         <p class="project-desc">Modygo Creative is a design agency whose original mark had begun to feel dated. I modernized the brand mark into a stronger, more adaptable identity, and produced ongoing social content reflecting the agency's creative, professional voice.</p>
+        </div>
+        <div class="project-gallery">
         <div class="project-media brand-top" style="margin-bottom:14px;"><img loading="lazy" decoding="async" src="images/img-04.jpg" alt="Brand logo, colors and icon variations"></div>
         <div class="project-media pegi-grid" style="margin-bottom:14px;"><img loading="lazy" decoding="async" src="images/img-05.jpg" alt="Modygo Creative brand mockups: tote bag, mug, stationery, signboard"></div>
         <div class="project-media pegi-grid">
           <img loading="lazy" decoding="async" src="images/img-06.jpg" alt="Modygo Creative social media content grid">
         </div>
+        </div>
       </div>
 
       <!-- Project 3: Annual report -->
       <div class="project">
+        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">PT Trimitra Prawara Goldland Tbk</h3>
@@ -715,11 +733,15 @@
           <div class="project-tag">Editorial</div>
         </div>
         <p class="project-desc">Layout and design for the 2024 and 2025 annual reports of a publicly listed company, turning dense corporate information — financial highlights, governance, sustainability, performance — into a clean, structured publication with a strong visual hierarchy and consistent typography.</p>
+        </div>
+        <div class="project-gallery">
         <div class="project-media pegi-grid"><img loading="lazy" decoding="async" src="images/img-07.jpg" alt="PT Trimitra Prawara Goldland Tbk annual report mockups"></div>
+        </div>
       </div>
 
       <!-- Project 4: Logofolio -->
       <div class="project">
+        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">Logofolio</h3>
@@ -728,13 +750,17 @@
           <div class="project-tag">Logo Design</div>
         </div>
         <p class="project-desc">A collection of logo marks designed for various clients, each built to stay clear and recognizable at small sizes.</p>
+        </div>
+        <div class="project-gallery">
         <div class="project-media">
           <img loading="lazy" decoding="async" src="images/img-08.jpg" alt="Grid of logo designs for various clients">
+        </div>
         </div>
       </div>
 
       <!-- Project 5: Banner design -->
       <div class="project">
+        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">Digital Banner Campaigns</h3>
@@ -743,11 +769,15 @@
           <div class="project-tag">Banner Design</div>
         </div>
         <p class="project-desc">Promotional banner sets designed for digital product and payment brands, with clear message hierarchy and consistent color use across each campaign.</p>
+        </div>
+        <div class="project-gallery">
         <div class="project-media pegi-grid"><img loading="lazy" decoding="async" src="images/img-09.jpg" alt="Promotional banner designs for D-Pro Tronik, Hayura Payment, and Inside"></div>
+        </div>
       </div>
 
       <!-- Text-only projects -->
       <div class="project">
+        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">Tagalog with Ate Kikay</h3>
@@ -756,6 +786,8 @@
           <div class="project-tag">Logo Design</div>
         </div>
         <p class="project-desc">Tagalog with Ate Kikay is a children's game brand in the Filipino language, centered on cards. I designed the logo for this brand: handwritten lettering for "Ate Kikay" set inside a circular badge, with the "Tagalog with" line curving around the top. The circular format keeps the mark compact and easy to place across different formats, while the lettering gives the brand a friendly, personal character.</p>
+        </div>
+        <div class="project-gallery">
         <div class="tg-grid">
           <div class="tg-card tg-main"><span class="tg-cap">Primary logo</span><img loading="lazy" decoding="async" src="images/img-10.jpg" alt="Tagalog with Ate Kikay primary logo"></div>
           <div class="tg-side"><div class="tg-card "><span class="tg-cap">Logo mark</span><img loading="lazy" decoding="async" src="images/img-11.jpg" alt="Tagalog with Ate Kikay logo mark"></div><div class="tg-card "><span class="tg-cap">One-color version</span><img loading="lazy" decoding="async" src="images/img-12.jpg" alt="Tagalog with Ate Kikay one-color logo"></div></div>
@@ -763,6 +795,7 @@
         <div class="tg-colors">
           <div class="tg-chip"><span class="tg-bar" style="background:#591A52"></span><span class="tg-name">Purple</span><strong>#591A52</strong></div>
           <div class="tg-chip"><span class="tg-bar" style="background:#FBE061"></span><span class="tg-name">Yellow</span><strong>#FBE061</strong></div>
+        </div>
         </div>
       </div>
     </section>
