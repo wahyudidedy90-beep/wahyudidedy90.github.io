@@ -559,12 +559,13 @@
   }
   /* ---------- Compact work layout (desktop) ---------- */
   @media (min-width:901px){
-    .project{display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:44px; align-items:start; margin-bottom:64px;}
-    .project-info{position:sticky; top:40px;}
-    .project-info .project-head{grid-template-columns:1fr; gap:12px; margin-bottom:16px;}
-    .project-info .project-tag{justify-self:start;}
-    .project-info .project-desc{margin-bottom:0;}
-    .project-gallery{min-width:0;}
+    .project{margin-bottom:64px;}
+    .project-desc{margin-bottom:20px;}
+    /* tall portrait images: narrower and centered so they don't dominate the page */
+    .project-media img[src$="img-03.jpg"],
+    .project-media img[src$="img-09.jpg"]{
+      width:100%; max-width:600px; margin-left:auto; margin-right:auto;
+    }
   }
 </style>
 </head>
