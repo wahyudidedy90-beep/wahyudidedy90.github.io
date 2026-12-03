@@ -29,6 +29,7 @@
     html.anim-ready [data-reveal]{opacity:1 !important; transform:none !important; transition:none !important;}
     html.anim-ready .kicker::after{transform:none !important; transition:none !important;}
     .hero-art .glow, .hero-foot a span{animation:none !important;}
+    .type-caret{display:none !important;}
   }
   body{
     margin:0;
@@ -116,8 +117,34 @@
   .hero2{position:relative; min-height:calc(100vh - 110px); max-height:760px; display:flex; flex-direction:column; justify-content:flex-start; padding-top:10px;}
   .hello{font-size:clamp(76px,13vw,184px); line-height:.86; font-weight:600; letter-spacing:-.05em; margin:0; position:relative; z-index:2;}
   .iam{font-family:'Inter Tight','Inter',sans-serif; font-weight:500; font-size:clamp(34px,4.6vw,62px); letter-spacing:-.03em; margin:2px 0 0 clamp(0px,16vw,230px); position:relative; z-index:3; white-space:nowrap;}
-  .hero-role{margin:16px 0 0 clamp(0px,16vw,230px); max-width:400px; font-size:18px; line-height:1.4; color:var(--ink); position:relative; z-index:3;}
-  .stats2{display:grid; grid-template-columns:repeat(2,minmax(0,200px)); gap:26px 34px; margin:34px 0 0 clamp(0px,3vw,40px); position:relative; z-index:3;}
+  .hero-typing{
+    margin:10px 0 0 clamp(0px,16vw,230px);
+    max-width:400px;
+    min-height:1.4em;
+    font-family:'Inter Tight','Inter',sans-serif;
+    font-size:clamp(18px,2vw,22px);
+    font-weight:500;
+    letter-spacing:-.01em;
+    color:var(--teal);
+    position:relative;
+    z-index:3;
+    display:flex;
+    align-items:center;
+  }
+  .type-caret{
+    display:inline-block;
+    width:2px;
+    height:1.1em;
+    background:var(--teal);
+    margin-left:4px;
+    animation:caretBlink .85s steps(1) infinite;
+  }
+  @keyframes caretBlink{
+    0%, 49%{opacity:1;}
+    50%, 100%{opacity:0;}
+  }
+  .hero-role{margin:12px 0 0 clamp(0px,16vw,230px); max-width:400px; font-size:18px; line-height:1.4; color:var(--ink); position:relative; z-index:3;}
+  .stats2{display:grid; grid-template-columns:repeat(2,minmax(0,200px)); gap:26px 34px; margin:28px 0 0 clamp(0px,3vw,40px); position:relative; z-index:3;}
   .stats2 .st:first-child{margin-left:0;}
   .st .n{display:inline-block; font-size:50px; font-weight:500; letter-spacing:-.03em; line-height:1.05; padding-right:8px; background:linear-gradient(to top,var(--mint) 0 11px,transparent 11px);}
   .st .l{display:block; margin-top:8px; font-size:13px; letter-spacing:.04em; text-transform:uppercase; line-height:1.3; color:var(--ink);}
@@ -434,7 +461,7 @@
     section{scroll-margin-top:72px;}
     section{padding-top:64px;}
     .hero2{min-height:0; max-height:none;}
-    .iam,.hero-role{margin-left:0;}
+    .iam,.hero-typing,.hero-role{margin-left:0;}
     .iam{white-space:normal; font-size:clamp(30px,8vw,44px);}
     .stats2{margin-left:0; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
     .st .n{font-size:36px;} .st .l{font-size:11px;}
@@ -466,9 +493,10 @@
   .hero2 > *{animation:rise .55s cubic-bezier(0.22, 1, 0.36, 1) both;}
   .hero2 > .hello{animation-delay:0s;}
   .hero2 > .iam{animation-delay:.07s;}
-  .hero2 > .hero-role{animation-delay:.13s;}
-  .hero2 > .stats2{animation-delay:.19s;}
-  .hero2 > .hero-foot{animation-delay:.25s;}
+  .hero2 > .hero-typing{animation-delay:.10s;}
+  .hero2 > .hero-role{animation-delay:.15s;}
+  .hero2 > .stats2{animation-delay:.21s;}
+  .hero2 > .hero-foot{animation-delay:.27s;}
   .hero2 > .hero-art{animation-delay:.10s;}
   @keyframes glowBreath{
     0%, 100%{transform:scale(1) translate(0, 0); opacity:.95;}
@@ -547,6 +575,7 @@
       <div class="hero2">
         <h1 class="hello">Hello,</h1>
         <div class="iam">I'm Dedi Wahyudi</div>
+        <div class="hero-typing" aria-live="polite"><span id="hero-typed">Graphic &amp; UI Designer</span><span class="type-caret" aria-hidden="true"></span></div>
         <div class="hero-role">Graphic Designer &amp; UI Designer with 5+ years across branding, mobile &amp; web UI, and corporate editorial design.</div>
         <div class="stats2">
           <div class="st"><span class="n">5+</span><span class="l">Years in the industry</span></div>
@@ -807,7 +836,7 @@
   function norm(s){return s.replace(/\s+/g,' ').trim();}
   function nodes(){
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-      var p=n.parentNode; if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('.lb')) return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode; if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('.lb, .hero-typing')) return NodeFilter.FILTER_REJECT;
       return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
     var a=[],n; while((n=w.nextNode())) a.push(n); return a;
   }
@@ -872,6 +901,74 @@
   window.addEventListener('resize', onScrollUI, {passive:true});
   window.addEventListener('load', updateScrollUI);
   updateScrollUI();
+
+  var typedEl = document.getElementById('hero-typed');
+  if (typedEl) {
+    var phrases = {
+      en: ['Graphic & UI Designer', 'Brand Identity Designer', 'Mobile & Web UI Designer', 'Editorial Layout Designer'],
+      id: ['Graphic & UI Designer', 'Desainer Identitas Brand', 'Desainer UI Mobile & Web', 'Desainer Editorial & Layout']
+    };
+    var timer = null;
+    var pIdx = 0;
+    var cIdx = 0;
+    var deleting = false;
+    function getLang(){ return document.documentElement.lang === 'id' ? 'id' : 'en'; }
+    var curLang = getLang();
+
+    function stopTyping(){
+      if (timer) { clearTimeout(timer); timer = null; }
+    }
+
+    function tick(){
+      var list = phrases[curLang] || phrases.en;
+      var word = list[pIdx % list.length];
+      if (!deleting) {
+        cIdx++;
+        typedEl.textContent = word.slice(0, cIdx);
+        if (cIdx >= word.length) {
+          deleting = true;
+          timer = setTimeout(tick, 1800);
+        } else {
+          timer = setTimeout(tick, 55);
+        }
+      } else {
+        cIdx--;
+        typedEl.textContent = word.slice(0, Math.max(0, cIdx));
+        if (cIdx <= 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % list.length;
+          timer = setTimeout(tick, 300);
+        } else {
+          timer = setTimeout(tick, 32);
+        }
+      }
+    }
+
+    function startTyping(){
+      stopTyping();
+      curLang = getLang();
+      var list = phrases[curLang] || phrases.en;
+      if (reduced) {
+        typedEl.textContent = list[0];
+        return;
+      }
+      pIdx = 0;
+      cIdx = 0;
+      deleting = false;
+      typedEl.textContent = '';
+      timer = setTimeout(tick, 350);
+    }
+
+    startTyping();
+    if ('MutationObserver' in window) {
+      new MutationObserver(function(){
+        var nextLang = getLang();
+        if (nextLang !== curLang || reduced) {
+          startTyping();
+        }
+      }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+    }
+  }
 
   if (reduced) return;
 
