@@ -6,7 +6,7 @@
 <title>Dedi Wahyudi — Graphic &amp; UI Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#EDEAE1;
@@ -37,9 +37,9 @@
     -webkit-font-smoothing:antialiased;
   }
   h1,h2,h3,.serif{
-    font-family:'Fraunces',serif;
+    font-family:'Inter Tight','Inter',sans-serif;
     font-weight:600;
-    letter-spacing:-0.01em;
+    letter-spacing:-0.02em;
     color:var(--ink);
     margin:0;
   }
@@ -56,68 +56,25 @@
     max-width:1440px;
     margin:0 auto;
   }
-  .rail{
-    width:var(--rail-w);
-    flex-shrink:0;
-    position:sticky;
-    top:0;
-    height:100vh;
-    padding:44px 28px;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    border-right:1px solid var(--line);
-  }
-  .rail-mark{
-    font-family:'Fraunces',serif;
-    font-weight:700;
-    font-size:22px;
-  }
-  .rail-mark span{color:var(--teal);}
-  .rail-role{
-    margin-top:6px;
-    font-size:12.5px;
-    color:var(--stone);
-    max-width:150px;
-  }
-  nav.rail-nav{
-    display:flex;
-    flex-direction:column;
-    gap:2px;
-  }
-  nav.rail-nav a{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    text-decoration:none;
-    color:var(--stone);
-    font-size:13.5px;
-    padding:8px 0;
-    border-bottom:1px solid transparent;
-    transition:color .15s ease;
-  }
-  nav.rail-nav a .num{
-    font-family:'Fraunces',serif;
-    font-size:12px;
-    color:var(--ink-soft);
-    opacity:.55;
-  }
-  nav.rail-nav a:hover, nav.rail-nav a.active{
-    color:var(--ink);
-  }
-  nav.rail-nav a.active .num{
-    color:var(--teal);
-    opacity:1;
-  }
-  .rail-foot{
-    font-size:12px;
-    color:var(--stone);
-  }
-  .rail-foot a{
-    text-decoration:underline;
-    text-decoration-color:var(--line);
-    text-underline-offset:3px;
-  }
+  :root{--mint:#BFE6D3; --lav:#DCD0F1;}
+  .strip{width:64px; flex-shrink:0; position:sticky; top:0; height:100vh; border-right:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:34px 0;}
+  .strip span{writing-mode:vertical-rl; transform:rotate(180deg); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink);}
+  .strip .strip-year{color:var(--stone);}
+  .topbar{position:sticky; top:0; z-index:30; max-width:var(--maxw); display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 0; background:var(--paper);}
+  .brand{font-family:'Inter Tight','Inter',sans-serif; font-weight:700; font-size:20px; text-decoration:none; letter-spacing:-.02em;}
+  .brand span{color:var(--teal);}
+  .topnav{display:flex; gap:38px;}
+  .topnav a{font-size:13.5px; letter-spacing:.03em; text-transform:uppercase; text-decoration:none; color:var(--ink); padding:4px 0; background:linear-gradient(var(--mint),var(--mint)) 0 100%/0 5px no-repeat; transition:background-size .2s ease;}
+  .topnav a:hover, .topnav a.active{background-size:100% 5px;}
+  .top-right{display:flex; align-items:center; gap:14px;}
+  .cta{display:inline-flex; align-items:center; gap:8px; font-size:14px; text-decoration:none; padding:11px 20px; border:1px solid transparent; border-radius:4px; background:linear-gradient(var(--paper),var(--paper)) padding-box, linear-gradient(90deg,var(--mint),var(--lav)) border-box; transition:transform .15s ease;}
+  .cta:hover{transform:translateY(-1px);}
+  .navpanel{display:contents;}
+  .nav-cta{display:none;}
+  .menu-btn{display:none; position:relative; width:42px; height:42px; border:1px solid var(--line); border-radius:4px; background:transparent; cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:5px; padding:0;}
+  .menu-btn span{display:block; width:18px; height:2px; background:var(--ink); transition:transform .2s ease;}
+  .menu-btn[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg);}
+  .menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg);}
 
   main{
     flex:1;
@@ -128,7 +85,8 @@
     padding:96px 0 0;
     max-width:var(--maxw);
   }
-  section:first-of-type{padding-top:56px;}
+  section:first-of-type{padding-top:8px;}
+  section{scroll-margin-top:84px;}
   .kicker{
     display:flex;
     align-items:center;
@@ -139,7 +97,7 @@
     margin-bottom:22px;
   }
   .kicker .num{
-    font-family:'Fraunces',serif;
+    font-family:'Inter Tight','Inter',sans-serif;
     color:var(--teal);
     font-size:13px;
   }
@@ -151,97 +109,25 @@
   }
 
   /* ---------- Hero ---------- */
-  .hero{
-    display:grid;
-    grid-template-columns:1.3fr 0.9fr;
-    gap:48px;
-    align-items:center;
-    padding-top:20px !important;
-  }
-  .hero-eyebrow{
-    font-size:14px;
-    color:var(--teal);
-    margin-bottom:14px;
-    font-weight:500;
-  }
-  .hero h1{
-    font-size:clamp(42px, 6vw, 74px);
-    line-height:0.98;
-  }
-  .hero-role{
-    margin-top:18px;
-    font-size:19px;
-    color:var(--ink-soft);
-    max-width:480px;
-  }
-  .hero-desc{
-    margin-top:22px;
-    font-size:15.5px;
-    color:var(--stone);
-    max-width:460px;
-  }
-  .hero-cta{
-    margin-top:32px;
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-  }
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:12px 22px;
-    border-radius:2px;
-    font-size:14px;
-    font-weight:500;
-    text-decoration:none;
-    border:1px solid var(--ink);
-    transition:background .15s ease, color .15s ease;
-  }
-  .btn.primary{
-    background:var(--ink);
-    color:var(--paper);
-  }
-  .btn.primary:hover{background:var(--teal); border-color:var(--teal);}
-  .btn.ghost{
-    background:transparent;
-    color:var(--ink);
-    border-color:var(--line);
-  }
-  .btn.ghost:hover{border-color:var(--ink);}
-
-  .hero-portrait{
-    position:relative;
-  }
-  .hero-portrait .frame{
-    opacity:0;
-    transform:translateY(18px);
-    animation:rise .5s ease .05s forwards;
-  }
-  .hero-portrait img{
-    display:block;
-    width:100%;
-    border-radius:4px;
-  }
-  .hero h1{
-    opacity:0;
-    transform:translateY(14px);
-    animation:rise .45s ease forwards;
-  }
-  .hero-eyebrow, .hero-role, .hero-desc, .hero-cta{
-    opacity:0;
-    transform:translateY(10px);
-    animation:rise .45s ease forwards;
-  }
-  .hero-eyebrow{animation-delay:.02s;}
-  .hero h1{animation-delay:.04s;}
-  .hero-role{animation-delay:.1s;}
-  .hero-desc{animation-delay:.15s;}
-  .hero-cta{animation-delay:.2s;}
-  @keyframes rise{
-    to{opacity:1; transform:translateY(0);}
-  }
-
+  .hero2{position:relative; min-height:calc(100vh - 110px); max-height:760px; display:flex; flex-direction:column; justify-content:flex-start; padding-top:10px;}
+  .hello{font-size:clamp(76px,13vw,184px); line-height:.86; font-weight:600; letter-spacing:-.05em; margin:0; position:relative; z-index:2;}
+  .iam{font-family:'Inter Tight','Inter',sans-serif; font-weight:500; font-size:clamp(34px,4.6vw,62px); letter-spacing:-.03em; margin:2px 0 0 clamp(0px,16vw,230px); position:relative; z-index:3; white-space:nowrap;}
+  .hero-role{margin:16px 0 0 clamp(0px,16vw,230px); max-width:400px; font-size:18px; line-height:1.4; color:var(--ink); position:relative; z-index:3;}
+  .stats2{display:grid; grid-template-columns:repeat(2,minmax(0,200px)); gap:26px 34px; margin:34px 0 0 clamp(0px,3vw,40px); position:relative; z-index:3;}
+  .stats2 .st:first-child{margin-left:0;}
+  .st .n{display:inline-block; font-size:50px; font-weight:500; letter-spacing:-.03em; line-height:1.05; padding-right:8px; background:linear-gradient(to top,var(--mint) 0 11px,transparent 11px);}
+  .st .l{display:block; margin-top:8px; font-size:13px; letter-spacing:.04em; text-transform:uppercase; line-height:1.3; color:var(--ink);}
+  .hero-foot{margin-top:auto; padding:34px 0 26px; display:flex; gap:clamp(60px,18vw,260px); font-size:14px; position:relative; z-index:3;}
+  .hero-foot a{text-decoration:none;}
+  .hero-art{position:absolute; top:0; right:0; bottom:0; width:min(50%,560px); z-index:1; overflow:hidden;}
+  .hero-art .glow{position:absolute; inset:8% 4% 0 12%; background:radial-gradient(46% 44% at 52% 64%,rgba(191,230,211,.8),rgba(191,230,211,0) 100%),radial-gradient(40% 38% at 70% 38%,rgba(220,208,241,.75),rgba(220,208,241,0) 100%);}
+  .hero-art .frame-line{position:absolute; top:26%; right:8%; width:70%; height:62%; border-top:1px solid var(--line); border-right:1px solid var(--line);}
+  .hero-art img{position:absolute; bottom:0; right:2%; height:96%; width:auto; max-width:100%; object-fit:contain; object-position:bottom right; filter:drop-shadow(0 18px 30px rgba(30,35,31,.12)); -webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%); mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);}
+  .deco{position:absolute; z-index:1; pointer-events:none; color:var(--line);}
+  .hero2>*{animation:rise .8s ease both;}
+  .hero2>.hero-art{animation-delay:.1s;}
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
+  
   /* ---------- About / summary ---------- */
   .about-grid{
     display:grid;
@@ -249,7 +135,7 @@
     gap:40px;
   }
   .about-lede{
-    font-family:'Fraunces',serif;
+    font-family:'Inter Tight','Inter',sans-serif;
     font-size:24px;
     font-weight:500;
     line-height:1.35;
@@ -269,7 +155,7 @@
     padding-top:24px;
   }
   .stat-num{
-    font-family:'Fraunces',serif;
+    font-family:'Inter Tight','Inter',sans-serif;
     font-size:30px;
     color:var(--teal);
   }
@@ -295,7 +181,7 @@
     padding-top:4px;
   }
   .exp-role{
-    font-family:'Fraunces',serif;
+    font-family:'Inter Tight','Inter',sans-serif;
     font-size:19px;
     font-weight:600;
   }
@@ -392,6 +278,17 @@
   .tg-name{font-size:12px; color:var(--stone);}
   .tg-chip strong{font-size:18px; letter-spacing:.02em;}
   @media (max-width:760px){ .tg-grid{grid-template-columns:minmax(0,1fr);} .tg-main{aspect-ratio:1/1;} .tg-side .tg-card{aspect-ratio:4/3; flex:none;} }
+  .case{display:grid; grid-template-columns:1fr 1.2fr 1.4fr; gap:28px; margin:0 0 24px; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .case-k{display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin-bottom:6px;}
+  .case-v{display:block; font-size:15px; line-height:1.4; color:var(--ink);}
+  @media (max-width:760px){ .case{grid-template-columns:1fr; gap:14px;} }
+  .steps-wrap{margin-top:44px;}
+  .steps-title{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin-bottom:14px;}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .steps>div{border-top:1px solid var(--ink); padding-top:14px;}
+  .step-n{display:block; font-size:12px; color:var(--stone); margin-bottom:8px;}
+  .step-l{display:block; font-family:'Inter Tight','Inter',sans-serif; font-size:19px; font-weight:500; letter-spacing:-.01em; line-height:1.25;}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr 1fr;} }
   .media-pair{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -468,7 +365,7 @@
     gap:20px;
     align-items:center;
   }
-  .edu-title{font-family:'Fraunces',serif; font-size:19px;}
+  .edu-title{font-family:'Inter Tight','Inter',sans-serif; font-size:19px;}
   .edu-sub{font-size:14px; color:var(--stone); margin-top:6px;}
   .edu-gpa{font-size:13px; color:var(--teal); text-align:right;}
 
@@ -498,7 +395,7 @@
   .contact-links a:last-child{border-bottom:1px solid var(--line);}
   .contact-links a .arrow{
     color:var(--teal);
-    font-family:'Fraunces',serif;
+    font-family:'Inter Tight','Inter',sans-serif;
     transition:transform .15s ease;
   }
   .contact-links a:hover .arrow{transform:translateX(4px);}
@@ -512,117 +409,83 @@
     border-top:1px solid var(--line);
   }
 
-  /* ---------- Mobile top bar ---------- */
-  .mbar{
-    display:none;
-    position:sticky;
-    top:0;
-    z-index:20;
-    background:var(--paper);
-    border-bottom:1px solid var(--line);
-    padding:16px 20px;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .mbar{flex-wrap:wrap; row-gap:10px;}
-  .mnav{
-    display:flex;
-    gap:18px;
-    width:100%;
-    overflow-x:auto;
-    white-space:nowrap;
-    font-size:13px;
-    padding-top:2px;
-    -webkit-overflow-scrolling:touch;
-  }
-  .mnav a{color:var(--ink-soft); text-decoration:none; flex:none;}
-  .mnav a .num{font-family:'Fraunces',serif; color:var(--teal); margin-right:5px; font-size:12px;}
-  section{scroll-margin-top:96px;}
-  .mbar .rail-mark{font-size:18px;}
-  .mbar a.mbtn{
-    font-size:13px;
-    border:1px solid var(--ink);
-    padding:8px 14px;
-    text-decoration:none;
-    border-radius:2px;
-  }
-
+  /* ---------- Responsive ---------- */
   @media (max-width:900px){
-    .rail{display:none;}
-    .mbar{display:flex;}
-    main{padding:0 22px 40px;}
+    .strip{display:none;}
+    main{padding:0 20px 40px;}
+    .topbar{margin:0 -20px; max-width:none; padding:12px 20px; gap:12px;}
+    .top-right .cta{display:none;}
+    .menu-btn{display:inline-flex;}
+    .navpanel{display:none; position:absolute; top:100%; left:0; right:0; background:var(--paper); border-bottom:1px solid var(--line); padding:6px 20px 24px; max-height:calc(100vh - 64px); overflow-y:auto; box-shadow:0 18px 30px rgba(30,35,31,.08);}
+    .navpanel.open{display:block;}
+    .topnav{flex-direction:column; gap:0; counter-reset:n;}
+    .topnav a{display:flex; align-items:baseline; gap:14px; font-family:'Inter Tight','Inter',sans-serif; font-size:24px; letter-spacing:-.01em; text-transform:none; padding:16px 0; border-top:1px solid var(--line); background:none; counter-increment:n;}
+    .topnav a:first-child{border-top:0;}
+    .topnav a::before{content:"0" counter(n); font-family:'Inter',sans-serif; font-size:12px; letter-spacing:.04em; color:var(--stone);}
+    .topnav a.active{color:var(--teal);}
+    .nav-cta{display:flex; justify-content:center; margin-top:14px; padding:14px 20px; font-size:15px;}
+    body.nav-open::after{content:""; position:fixed; inset:0; background:rgba(30,35,31,.35); z-index:20;}
+    body.nav-open{overflow:hidden;}
+    section{scroll-margin-top:72px;}
     section{padding-top:64px;}
-    .hero{grid-template-columns:1fr; padding-top:36px !important;}
-    .hero-portrait{max-width:280px;}
+    .hero2{min-height:0; max-height:none;}
+    .iam,.hero-role{margin-left:0;}
+    .iam{white-space:normal; font-size:clamp(30px,8vw,44px);}
+    .stats2{margin-left:0; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+    .st .n{font-size:36px;} .st .l{font-size:11px;}
+    .hero-art{position:relative; width:100%; height:420px; margin-top:20px;}
+    .hero-art img{right:50%; transform:translateX(50%); height:100%;}
+    .hero-foot{display:none;}
     .project-head{grid-template-columns:1fr; align-items:start;}
     .project-tag{justify-self:start;}
   }
-  /* ---------- Compact work layout (desktop) ---------- */
+  .hero2>*{animation-duration:.5s;}
   @media (min-width:901px){
     .project{margin-bottom:64px;}
-    .project-desc{margin-bottom:20px;}
-    /* tall portrait images: narrower and centered so they don't dominate the page */
     .project-media img[src$="img-03.jpg"],
-    .project-media img[src$="img-09.jpg"]{
-      width:100%; max-width:600px; margin-left:auto; margin-right:auto;
-    }
+    .project-media img[src$="img-09.jpg"]{width:100%; max-width:600px; margin-left:auto; margin-right:auto;}
   }
 </style>
 </head>
 <body>
 
-<div class="mbar">
-  <div class="rail-mark">Dedi<span>.</span></div>
-  <div class="mbar-right"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button></div><a class="mbtn" href="mailto:wahyudidedy90@gmail.com">Contact</a></div>
-  <nav class="mnav">
-    <a href="#about"><span class="num">01</span>About</a>
-    <a href="#experience"><span class="num">02</span>Experience</a>
-    <a href="#work"><span class="num">03</span>Selected Work</a>
-    <a href="#skills"><span class="num">04</span>Skills</a>
-    <a href="#education"><span class="num">05</span>Education</a>
-    <a href="#contact"><span class="num">06</span>Contact</a>
-  </nav>
-</div>
-
 <div class="shell">
-  <aside class="rail">
-    <div>
-      <div class="rail-mark">Dedi<span>.</span>Wahyudi</div>
-      <div class="rail-role">Graphic &amp; UI Designer, based in Tangerang</div>
-      <nav class="rail-nav" style="margin-top:40px;">
-        <a href="#about"><span class="num">01</span>About</a>
-        <a href="#experience"><span class="num">02</span>Experience</a>
-        <a href="#work"><span class="num">03</span>Selected Work</a>
-        <a href="#skills"><span class="num">04</span>Skills</a>
-        <a href="#education"><span class="num">05</span>Education</a>
-        <a href="#contact"><span class="num">06</span>Contact</a>
-      </nav>
-      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button></div>
-    </div>
-    <div class="rail-foot">
-      <div>Kota Tangerang, Banten</div>
-      <div style="margin-top:6px;"><a href="https://www.behance.net/dediwahyudi1" target="_blank" rel="noopener">Behance ↗</a></div>
-    </div>
+  <aside class="strip" aria-hidden="true">
+    <span>Graphic &amp; UI Designer · Tangerang</span>
+    <span class="strip-year">© 2026</span>
   </aside>
 
   <main>
+    <header class="topbar">
+      <a class="brand" href="#hero">Dedi<span>.</span>W</a>
+      <div class="navpanel" id="navpanel">
+        <nav class="topnav" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#work">Selected Work</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+        </nav>
+        <a class="cta nav-cta" href="mailto:wahyudidedy90@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="top-right"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="id" aria-pressed="false">ID</button></div><a class="cta" href="mailto:wahyudidedy90@gmail.com">Get in touch <span aria-hidden="true">↗</span></a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navpanel"><span></span><span></span></button></div>
+    </header>
+
     <!-- HERO -->
     <section id="hero">
-      <div class="hero">
-        <div>
-          <div class="hero-eyebrow">Portfolio — 2026</div>
-          <h1>Dedi<br>Wahyudi</h1>
-          <div class="hero-role">Graphic Designer &amp; UI Designer with 5+ years across branding, mobile &amp; web UI, and corporate editorial design.</div>
-          <div class="hero-desc">I turn business needs into visual solutions that stay functional and on-brand — with a track record spanning individual clients, SMEs, and a publicly listed company (Tbk).</div>
-          <div class="hero-cta">
-            <a class="btn primary" href="https://www.behance.net/dediwahyudi1" target="_blank" rel="noopener">View Behance</a>
-            <a class="btn ghost" href="mailto:wahyudidedy90@gmail.com">Get in touch</a>
-          </div>
+      <div class="hero2">
+        <h1 class="hello">Hello,</h1>
+        <div class="iam">I'm Dedi Wahyudi</div>
+        <div class="hero-role">Graphic Designer &amp; UI Designer with 5+ years across branding, mobile &amp; web UI, and corporate editorial design.</div>
+        <div class="stats2">
+          <div class="st"><span class="n">5+</span><span class="l">Years in the industry</span></div>
+          <div class="st"><span class="n">15+</span><span class="l">Clients served</span></div>
+          <div class="st"><span class="n">2</span><span class="l">Corporate annual reports</span></div>
         </div>
-        <div class="hero-portrait">
-          <div class="frame">
-            <img src="images/img-01.jpg" alt="Portrait of Dedi Wahyudi">
-          </div>
+        <div class="hero-foot"><span>Scroll down</span><a href="#work">Discover More <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-art">
+          <div class="glow"></div><div class="frame-line"></div>
+          <img src="images/hero.webp" alt="Portrait of Dedi Wahyudi">
         </div>
       </div>
     </section>
@@ -634,12 +497,17 @@
         <div class="about-lede">Five years translating brand and product needs into visuals — from logo systems and app UI to corporate annual reports.</div>
         <div class="about-body">
           <p>I'm a Graphic &amp; UI Designer with more than five years in the creative industry, covering branding, logo design, UI/UX for mobile apps and websites, and corporate-scale editorial design.</p>
-          <p>I'm used to translating business requirements into visual solutions that are functional and consistent with brand identity, with experience serving individual clients, SMEs, and publicly listed companies (Tbk) alike.</p>
-          <div class="stat-row">
-            <div><div class="stat-num">5+</div><div class="stat-label">Years in the industry</div></div>
-            <div><div class="stat-num">15+</div><div class="stat-label">Clients served</div></div>
-            <div><div class="stat-num">2</div><div class="stat-label">Corporate annual reports</div></div>
-          </div>
+          <p>I work closely with clients to understand their vision, values, and goals before designing anything. I handle the creative process end to end on my own, and I'm comfortable working with engineers and UI/UX designers when a project needs it, so the result stays functional and consistent with the brand.</p>
+          
+        </div>
+      </div>
+      <div class="steps-wrap">
+        <div class="steps-title">How I work</div>
+        <div class="steps">
+          <div><span class="step-n">01</span><span class="step-l">Client research</span></div>
+          <div><span class="step-n">02</span><span class="step-l">Sketching</span></div>
+          <div><span class="step-n">03</span><span class="step-l">Concept development</span></div>
+          <div><span class="step-n">04</span><span class="step-l">Final asset delivery</span></div>
         </div>
       </div>
     </section>
@@ -682,7 +550,6 @@
 
       <!-- Project 1: PegiHepi -->
       <div class="project">
-        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">PegiHepi</h3>
@@ -690,21 +557,18 @@
           </div>
           <div class="project-tag">Social Media</div>
         </div>
-        <p class="project-desc">PegiHepi is an Indonesia-based travel insurance company. I built a social media design case study focused on audience engagement and strict visual consistency, communicating the brand's core promise of safety and peace of mind.</p>
-        </div>
-        <div class="project-gallery">
+        <p class="project-desc">PegiHepi is an Indonesia-based travel insurance company. I was its social media designer, creating content every day with one goal: making people interested in the brand while keeping the visuals consistent.</p>
+        <div class="case"><div><span class="case-k">Role</span><span class="case-v">Social Media Designer</span></div><div><span class="case-k">Goal</span><span class="case-v">Attract audience interest in the brand</span></div><div><span class="case-k">Scope</span><span class="case-v">Daily social media content</span></div></div>
         <div class="project-media" style="margin-bottom:14px;">
-          <img loading="lazy" decoding="async" src="images/img-02.jpg" alt="PegiHepi social media project cover">
+          <img loading="lazy" decoding="async" width="1200" height="484" src="images/img-02.jpg" alt="PegiHepi social media project cover">
         </div>
         <div class="project-media pegi-grid">
-          <img loading="lazy" decoding="async" src="images/img-03.jpg" alt="PegiHepi social media content grid">
-        </div>
+          <img loading="lazy" decoding="async" width="1100" height="1715" src="images/img-03.jpg" alt="PegiHepi social media content grid">
         </div>
       </div>
 
       <!-- Project 2: Modygo Creative -->
       <div class="project">
-        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">Modygo Creative</h3>
@@ -713,19 +577,15 @@
           <div class="project-tag">Branding + Social</div>
         </div>
         <p class="project-desc">Modygo Creative is a design agency whose original mark had begun to feel dated. I modernized the brand mark into a stronger, more adaptable identity, and produced ongoing social content reflecting the agency's creative, professional voice.</p>
-        </div>
-        <div class="project-gallery">
-        <div class="project-media brand-top" style="margin-bottom:14px;"><img loading="lazy" decoding="async" src="images/img-04.jpg" alt="Brand logo, colors and icon variations"></div>
-        <div class="project-media pegi-grid" style="margin-bottom:14px;"><img loading="lazy" decoding="async" src="images/img-05.jpg" alt="Modygo Creative brand mockups: tote bag, mug, stationery, signboard"></div>
+        <div class="project-media brand-top" style="margin-bottom:14px;"><img loading="lazy" decoding="async" width="1200" height="462" src="images/img-04.jpg" alt="Brand logo, colors and icon variations"></div>
+        <div class="project-media pegi-grid" style="margin-bottom:14px;"><img loading="lazy" decoding="async" width="1100" height="595" src="images/img-05.jpg" alt="Modygo Creative brand mockups: tote bag, mug, stationery, signboard"></div>
         <div class="project-media pegi-grid">
-          <img loading="lazy" decoding="async" src="images/img-06.jpg" alt="Modygo Creative social media content grid">
-        </div>
+          <img loading="lazy" decoding="async" width="1100" height="1098" src="images/img-06.jpg" alt="Modygo Creative social media content grid">
         </div>
       </div>
 
       <!-- Project 3: Annual report -->
       <div class="project">
-        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">PT Trimitra Prawara Goldland Tbk</h3>
@@ -733,16 +593,13 @@
           </div>
           <div class="project-tag">Editorial</div>
         </div>
-        <p class="project-desc">Layout and design for the 2024 and 2025 annual reports of a publicly listed company, turning dense corporate information — financial highlights, governance, sustainability, performance — into a clean, structured publication with a strong visual hierarchy and consistent typography.</p>
-        </div>
-        <div class="project-gallery">
-        <div class="project-media pegi-grid"><img loading="lazy" decoding="async" src="images/img-07.jpg" alt="PT Trimitra Prawara Goldland Tbk annual report mockups"></div>
-        </div>
+        <p class="project-desc">Layout and design for the 2024 and 2025 annual reports of a publicly listed company. I handled the book's layout and design, from tidying the content layout to creating the design layout, so dense corporate information reads clearly and stays well organized.</p>
+        <div class="case"><div><span class="case-k">Role</span><span class="case-v">Layout &amp; Design</span></div><div><span class="case-k">Goal</span><span class="case-v">Present dense corporate information clearly</span></div><div><span class="case-k">Scope</span><span class="case-v">Tidying content layout and creating the design layout</span></div></div>
+        <div class="project-media pegi-grid"><img loading="lazy" decoding="async" width="1200" height="1375" src="images/img-07.jpg" alt="PT Trimitra Prawara Goldland Tbk annual report mockups"></div>
       </div>
 
       <!-- Project 4: Logofolio -->
       <div class="project">
-        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">Logofolio</h3>
@@ -751,17 +608,13 @@
           <div class="project-tag">Logo Design</div>
         </div>
         <p class="project-desc">A collection of logo marks designed for various clients, each built to stay clear and recognizable at small sizes.</p>
-        </div>
-        <div class="project-gallery">
         <div class="project-media">
-          <img loading="lazy" decoding="async" src="images/img-08.jpg" alt="Grid of logo designs for various clients">
-        </div>
+          <img loading="lazy" decoding="async" width="1200" height="452" src="images/img-08.jpg" alt="Grid of logo designs for various clients">
         </div>
       </div>
 
       <!-- Project 5: Banner design -->
       <div class="project">
-        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">Digital Banner Campaigns</h3>
@@ -770,15 +623,11 @@
           <div class="project-tag">Banner Design</div>
         </div>
         <p class="project-desc">Promotional banner sets designed for digital product and payment brands, with clear message hierarchy and consistent color use across each campaign.</p>
-        </div>
-        <div class="project-gallery">
-        <div class="project-media pegi-grid"><img loading="lazy" decoding="async" src="images/img-09.jpg" alt="Promotional banner designs for D-Pro Tronik, Hayura Payment, and Inside"></div>
-        </div>
+        <div class="project-media pegi-grid"><img loading="lazy" decoding="async" width="1200" height="1864" src="images/img-09.jpg" alt="Promotional banner designs for D-Pro Tronik, Hayura Payment, and Inside"></div>
       </div>
 
       <!-- Text-only projects -->
       <div class="project">
-        <div class="project-info">
         <div class="project-head">
           <div>
             <h3 class="project-title">Tagalog with Ate Kikay</h3>
@@ -787,8 +636,6 @@
           <div class="project-tag">Logo Design</div>
         </div>
         <p class="project-desc">Tagalog with Ate Kikay is a children's game brand in the Filipino language, centered on cards. I designed the logo for this brand: handwritten lettering for "Ate Kikay" set inside a circular badge, with the "Tagalog with" line curving around the top. The circular format keeps the mark compact and easy to place across different formats, while the lettering gives the brand a friendly, personal character.</p>
-        </div>
-        <div class="project-gallery">
         <div class="tg-grid">
           <div class="tg-card tg-main"><span class="tg-cap">Primary logo</span><img loading="lazy" decoding="async" src="images/img-10.jpg" alt="Tagalog with Ate Kikay primary logo"></div>
           <div class="tg-side"><div class="tg-card "><span class="tg-cap">Logo mark</span><img loading="lazy" decoding="async" src="images/img-11.jpg" alt="Tagalog with Ate Kikay logo mark"></div><div class="tg-card "><span class="tg-cap">One-color version</span><img loading="lazy" decoding="async" src="images/img-12.jpg" alt="Tagalog with Ate Kikay one-color logo"></div></div>
@@ -796,7 +643,6 @@
         <div class="tg-colors">
           <div class="tg-chip"><span class="tg-bar" style="background:#591A52"></span><span class="tg-name">Purple</span><strong>#591A52</strong></div>
           <div class="tg-chip"><span class="tg-bar" style="background:#FBE061"></span><span class="tg-name">Yellow</span><strong>#FBE061</strong></div>
-        </div>
         </div>
       </div>
     </section>
@@ -858,8 +704,8 @@
 </div>
 
 <script>
-  // Highlight active section in the rail nav on scroll
-  const links = document.querySelectorAll('.rail-nav a');
+  // Highlight active section in the top nav on scroll
+  const links = document.querySelectorAll('.topnav a');
   const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
   function onScroll(){
     let idx = 0;
@@ -885,7 +731,7 @@
 </script>
 <script>
 (function(){
-  var T={"Design": "Desain", "Tools": "Perangkat", "Branding": "Branding", "Logo Design": "Desain Logo", "Mobile & Web UI": "UI Mobile & Web", "Social Media Design": "Desain Media Sosial", "Editorial Layout": "Tata Letak Editorial", "About": "Tentang", "Experience": "Pengalaman", "Selected Work": "Karya Pilihan", "Skills": "Keahlian", "Education": "Pendidikan", "Contact": "Kontak", "Graphic & UI Designer, based in Tangerang": "Graphic & UI Designer, berbasis di Tangerang", "Portfolio — 2026": "Portofolio — 2026", "Graphic Designer & UI Designer with 5+ years across branding, mobile & web UI, and corporate editorial design.": "Graphic Designer & UI Designer dengan pengalaman 5+ tahun di bidang branding, UI mobile & web, dan desain editorial korporat.", "I turn business needs into visual solutions that stay functional and on-brand — with a track record spanning individual clients, SMEs, and a publicly listed company (Tbk).": "Saya menerjemahkan kebutuhan bisnis menjadi solusi visual yang fungsional dan konsisten dengan identitas brand — dengan rekam jejak melayani klien individu, UMKM, hingga perusahaan terbuka (Tbk).", "View Behance": "Lihat Behance", "Get in touch": "Hubungi saya", "Five years translating brand and product needs into visuals — from logo systems and app UI to corporate annual reports.": "Lima tahun menerjemahkan kebutuhan brand dan produk menjadi visual — dari sistem logo dan UI aplikasi hingga laporan tahunan korporat.", "I'm a Graphic & UI Designer with more than five years in the creative industry, covering branding, logo design, UI/UX for mobile apps and websites, and corporate-scale editorial design.": "Saya Graphic & UI Designer dengan pengalaman lebih dari lima tahun di industri kreatif, mencakup branding, desain logo, UI/UX untuk aplikasi mobile dan website, serta desain editorial skala korporasi.", "I'm used to translating business requirements into visual solutions that are functional and consistent with brand identity, with experience serving individual clients, SMEs, and publicly listed companies (Tbk) alike.": "Saya terbiasa menerjemahkan kebutuhan bisnis menjadi solusi visual yang fungsional dan konsisten dengan identitas brand, dengan pengalaman melayani klien individu, UMKM, hingga perusahaan terbuka (Tbk).", "Years in the industry": "Tahun di industri", "Clients served": "Klien dilayani", "Corporate annual reports": "Laporan tahunan korporat", "Designed visual identities, logos, and digital promotional materials for 15+ clients, from individuals to SMEs — running the creative workflow end-to-end: client research, sketching, concept development, and final asset delivery.": "Merancang identitas visual, logo, dan materi promosi digital untuk 15+ klien, mulai dari individu hingga UMKM — mengelola alur kerja kreatif end-to-end: riset kebutuhan klien, sketsa, pengembangan konsep, hingga penyerahan aset final.", "Designed 20+ custom icons for a PPOB payment application to improve interface clarity, and shaped the app's UX through intuitive, responsive visual elements — collaborating cross-functionally to keep visual assets aligned with product identity.": "Mendesain 20+ ikon kustom untuk aplikasi pembayaran PPOB guna meningkatkan kejelasan antarmuka, serta membentuk UX aplikasi melalui elemen visual yang intuitif dan responsif — berkolaborasi lintas tim agar aset visual selaras dengan identitas produk.", "Fully contributed to the design and layout of two annual reports for a publicly listed company, with a focus on precise typography — plus visual assets supporting brand promotion, in collaboration with backend engineers and UI/UX designers.": "Berkontribusi penuh dalam perancangan desain dan layout dua laporan tahunan perusahaan publik (Tbk) dengan fokus pada tipografi presisi — serta aset visual untuk mendukung promosi brand, berkolaborasi dengan backend engineer dan UI/UX designer.", "Social media design system — travel insurance · 2025": "Sistem desain media sosial — asuransi perjalanan · 2025", "Social Media": "Media Sosial", "PegiHepi is an Indonesia-based travel insurance company. I built a social media design case study focused on audience engagement and strict visual consistency, communicating the brand's core promise of safety and peace of mind.": "PegiHepi adalah perusahaan asuransi perjalanan berbasis di Indonesia. Saya mengerjakan studi kasus desain media sosial yang berfokus pada engagement audiens dan konsistensi visual yang ketat, menyampaikan nilai inti brand: rasa aman dan ketenangan.", "Brand evolution & social content · 2024": "Evolusi brand & konten media sosial · 2024", "Branding + Social": "Branding + Media Sosial", "Modygo Creative is a design agency whose original mark had begun to feel dated. I modernized the brand mark into a stronger, more adaptable identity, and produced ongoing social content reflecting the agency's creative, professional voice.": "Modygo Creative adalah agensi desain yang logo lamanya mulai terasa usang. Saya memodernisasi logonya menjadi identitas yang lebih kuat dan adaptif, serta membuat konten media sosial yang mencerminkan karakter kreatif dan profesional agensi.", "Corporate annual report — layout design · 2025–2026": "Laporan tahunan korporat — desain layout · 2025–2026", "Layout and design for the 2024 and 2025 annual reports of a publicly listed company, turning dense corporate information — financial highlights, governance, sustainability, performance — into a clean, structured publication with a strong visual hierarchy and consistent typography.": "Desain dan layout laporan tahunan 2024 dan 2025 milik perusahaan terbuka, mengubah informasi korporat yang padat — ikhtisar keuangan, tata kelola, keberlanjutan, kinerja — menjadi publikasi yang rapi dan terstruktur dengan hierarki visual kuat dan tipografi konsisten.", "Selected logo & mark design": "Desain logo & lambang pilihan", "Logo Design": "Desain Logo", "A collection of logo marks designed for various clients, each built to stay clear and recognizable at small sizes.": "Kumpulan logo yang dirancang untuk berbagai klien, masing-masing dibuat agar tetap jelas dan mudah dikenali pada ukuran kecil.", "Digital Banner Campaigns": "Kampanye Banner Digital", "Promotional banner design — fintech & payments": "Desain banner promosi — fintech & pembayaran", "Banner Design": "Desain Banner", "Promotional banner sets designed for digital product and payment brands, with clear message hierarchy and consistent color use across each campaign.": "Rangkaian banner promosi untuk brand produk digital dan pembayaran, dengan hierarki pesan yang jelas dan penggunaan warna yang konsisten di setiap kampanye.", "Freelance project · 2020–2023": "Proyek freelance · 2020–2023", "Design Expertise": "Keahlian Desain", "Workflow": "Alur Kerja", "Also": "Lainnya", "Web Design": "Desain Web", "Social Media Design": "Desain Media Sosial", "Editorial & Book Layout": "Desain Editorial & Layout Buku", "Brand Guidelines Automation": "Otomasi Brand Guidelines", "User Research": "Riset Pengguna", "Vector Layouts": "Layout Vektor", "Corporate Branding Packages": "Paket Branding Korporat", "Mockup Design": "Desain Mockup", "Sarjana (S1) — Visual Communication Design": "Sarjana (S1) — Desain Komunikasi Visual", "Active student · estimated graduation 2027": "Mahasiswa aktif · estimasi lulus 2027", "Current GPA 3.01 / 4.00": "IPK sementara 3.01 / 4.00", "Have a project in mind? Let's put it on the page.": "Punya proyek di pikiran? Mari wujudkan bersama.", "Tagalog with Ate Kikay is a children's game brand in the Filipino language, centered on cards. I designed the logo for this brand: handwritten lettering for \"Ate Kikay\" set inside a circular badge, with the \"Tagalog with\" line curving around the top. The circular format keeps the mark compact and easy to place across different formats, while the lettering gives the brand a friendly, personal character.": "Tagalog with Ate Kikay adalah brand permainan anak-anak berbahasa Filipina yang berfokus pada kartu. Saya merancang logo untuk brand ini: tulisan tangan untuk \"Ate Kikay\" di dalam lencana melingkar, dengan tulisan \"Tagalog with\" melengkung di bagian atas. Bentuk melingkar membuat logo ringkas dan mudah ditempatkan di berbagai format, sementara hurufnya memberi karakter brand yang ramah dan personal.", "Primary logo": "Logo utama", "Logo mark": "Lambang logo", "One-color version": "Versi satu warna", "Purple": "Ungu", "Yellow": "Kuning"};
+  var T={"Design": "Desain", "Tools": "Perangkat", "Branding": "Branding", "Logo Design": "Desain Logo", "Mobile & Web UI": "UI Mobile & Web", "Social Media Design": "Desain Media Sosial", "Editorial Layout": "Tata Letak Editorial", "About": "Tentang", "Experience": "Pengalaman", "Selected Work": "Karya Pilihan", "Skills": "Keahlian", "Education": "Pendidikan", "Contact": "Kontak", "Graphic & UI Designer, based in Tangerang": "Graphic & UI Designer, berbasis di Tangerang", "Portfolio — 2026": "Portofolio — 2026", "Graphic Designer & UI Designer with 5+ years across branding, mobile & web UI, and corporate editorial design.": "Graphic Designer & UI Designer dengan pengalaman 5+ tahun di bidang branding, UI mobile & web, dan desain editorial korporat.", "I turn business needs into visual solutions that stay functional and on-brand — with a track record spanning individual clients, SMEs, and a publicly listed company (Tbk).": "Saya menerjemahkan kebutuhan bisnis menjadi solusi visual yang fungsional dan konsisten dengan identitas brand — dengan rekam jejak melayani klien individu, UMKM, hingga perusahaan terbuka (Tbk).", "View Behance": "Lihat Behance", "Get in touch": "Hubungi saya", "Five years translating brand and product needs into visuals — from logo systems and app UI to corporate annual reports.": "Lima tahun menerjemahkan kebutuhan brand dan produk menjadi visual — dari sistem logo dan UI aplikasi hingga laporan tahunan korporat.", "I'm a Graphic & UI Designer with more than five years in the creative industry, covering branding, logo design, UI/UX for mobile apps and websites, and corporate-scale editorial design.": "Saya Graphic & UI Designer dengan pengalaman lebih dari lima tahun di industri kreatif, mencakup branding, desain logo, UI/UX untuk aplikasi mobile dan website, serta desain editorial skala korporasi.", "Years in the industry": "Tahun di industri", "Clients served": "Klien dilayani", "Corporate annual reports": "Laporan tahunan korporat", "Designed visual identities, logos, and digital promotional materials for 15+ clients, from individuals to SMEs — running the creative workflow end-to-end: client research, sketching, concept development, and final asset delivery.": "Merancang identitas visual, logo, dan materi promosi digital untuk 15+ klien, mulai dari individu hingga UMKM — mengelola alur kerja kreatif end-to-end: riset kebutuhan klien, sketsa, pengembangan konsep, hingga penyerahan aset final.", "Designed 20+ custom icons for a PPOB payment application to improve interface clarity, and shaped the app's UX through intuitive, responsive visual elements — collaborating cross-functionally to keep visual assets aligned with product identity.": "Mendesain 20+ ikon kustom untuk aplikasi pembayaran PPOB guna meningkatkan kejelasan antarmuka, serta membentuk UX aplikasi melalui elemen visual yang intuitif dan responsif — berkolaborasi lintas tim agar aset visual selaras dengan identitas produk.", "Fully contributed to the design and layout of two annual reports for a publicly listed company, with a focus on precise typography — plus visual assets supporting brand promotion, in collaboration with backend engineers and UI/UX designers.": "Berkontribusi penuh dalam perancangan desain dan layout dua laporan tahunan perusahaan publik (Tbk) dengan fokus pada tipografi presisi — serta aset visual untuk mendukung promosi brand, berkolaborasi dengan backend engineer dan UI/UX designer.", "Social media design system — travel insurance · 2025": "Sistem desain media sosial — asuransi perjalanan · 2025", "Social Media": "Media Sosial", "Brand evolution & social content · 2024": "Evolusi brand & konten media sosial · 2024", "Branding + Social": "Branding + Media Sosial", "Modygo Creative is a design agency whose original mark had begun to feel dated. I modernized the brand mark into a stronger, more adaptable identity, and produced ongoing social content reflecting the agency's creative, professional voice.": "Modygo Creative adalah agensi desain yang logo lamanya mulai terasa usang. Saya memodernisasi logonya menjadi identitas yang lebih kuat dan adaptif, serta membuat konten media sosial yang mencerminkan karakter kreatif dan profesional agensi.", "Corporate annual report — layout design · 2025–2026": "Laporan tahunan korporat — desain layout · 2025–2026", "Selected logo & mark design": "Desain logo & lambang pilihan", "Logo Design": "Desain Logo", "A collection of logo marks designed for various clients, each built to stay clear and recognizable at small sizes.": "Kumpulan logo yang dirancang untuk berbagai klien, masing-masing dibuat agar tetap jelas dan mudah dikenali pada ukuran kecil.", "Digital Banner Campaigns": "Kampanye Banner Digital", "Promotional banner design — fintech & payments": "Desain banner promosi — fintech & pembayaran", "Banner Design": "Desain Banner", "Promotional banner sets designed for digital product and payment brands, with clear message hierarchy and consistent color use across each campaign.": "Rangkaian banner promosi untuk brand produk digital dan pembayaran, dengan hierarki pesan yang jelas dan penggunaan warna yang konsisten di setiap kampanye.", "Freelance project · 2020–2023": "Proyek freelance · 2020–2023", "Design Expertise": "Keahlian Desain", "Workflow": "Alur Kerja", "Also": "Lainnya", "Web Design": "Desain Web", "Social Media Design": "Desain Media Sosial", "Editorial & Book Layout": "Desain Editorial & Layout Buku", "Brand Guidelines Automation": "Otomasi Brand Guidelines", "User Research": "Riset Pengguna", "Vector Layouts": "Layout Vektor", "Corporate Branding Packages": "Paket Branding Korporat", "Mockup Design": "Desain Mockup", "Sarjana (S1) — Visual Communication Design": "Sarjana (S1) — Desain Komunikasi Visual", "Active student · estimated graduation 2027": "Mahasiswa aktif · estimasi lulus 2027", "Current GPA 3.01 / 4.00": "IPK sementara 3.01 / 4.00", "Have a project in mind? Let's put it on the page.": "Punya proyek di pikiran? Mari wujudkan bersama.", "Tagalog with Ate Kikay is a children's game brand in the Filipino language, centered on cards. I designed the logo for this brand: handwritten lettering for \"Ate Kikay\" set inside a circular badge, with the \"Tagalog with\" line curving around the top. The circular format keeps the mark compact and easy to place across different formats, while the lettering gives the brand a friendly, personal character.": "Tagalog with Ate Kikay adalah brand permainan anak-anak berbahasa Filipina yang berfokus pada kartu. Saya merancang logo untuk brand ini: tulisan tangan untuk \"Ate Kikay\" di dalam lencana melingkar, dengan tulisan \"Tagalog with\" melengkung di bagian atas. Bentuk melingkar membuat logo ringkas dan mudah ditempatkan di berbagai format, sementara hurufnya memberi karakter brand yang ramah dan personal.", "Primary logo": "Logo utama", "Logo mark": "Lambang logo", "One-color version": "Versi satu warna", "Purple": "Ungu", "Yellow": "Kuning", "Hello,": "Halo,", "I'm Dedi Wahyudi": "Saya Dedi Wahyudi", "Scroll down": "Gulir ke bawah", "Discover More": "Lihat selengkapnya", "PegiHepi is an Indonesia-based travel insurance company. I was its social media designer, creating content every day with one goal: making people interested in the brand while keeping the visuals consistent.": "PegiHepi adalah perusahaan asuransi perjalanan berbasis di Indonesia. Saya berperan sebagai social media designer yang membuat konten setiap hari dengan satu tujuan: membuat audiens tertarik pada brand, sambil menjaga konsistensi visual.", "Layout and design for the 2024 and 2025 annual reports of a publicly listed company. I handled the book's layout and design, from tidying the content layout to creating the design layout, so dense corporate information reads clearly and stays well organized.": "Layout dan desain laporan tahunan 2024 dan 2025 milik perusahaan terbuka. Saya menangani layout dan desain buku, mulai dari merapikan tata letak konten hingga membuat desain layout, agar informasi korporat yang padat terbaca jelas dan tertata rapi.", "Role": "Peran", "Goal": "Tujuan", "Scope": "Cakupan", "Attract audience interest in the brand": "Membuat audiens tertarik pada brand", "Daily social media content": "Konten media sosial harian", "Layout & Design": "Layout & Desain", "Present dense corporate information clearly": "Menyajikan informasi korporat yang padat dengan jelas", "Tidying content layout and creating the design layout": "Merapikan tata letak konten dan membuat desain layout", "I work closely with clients to understand their vision, values, and goals before designing anything. I handle the creative process end to end on my own, and I'm comfortable working with engineers and UI/UX designers when a project needs it, so the result stays functional and consistent with the brand.": "Saya bekerja dekat dengan klien untuk memahami visi, nilai, dan tujuan mereka sebelum mulai mendesain. Saya mengelola proses kreatif dari awal sampai akhir secara mandiri, dan terbiasa berkolaborasi dengan engineer maupun UI/UX designer bila proyek membutuhkannya, supaya hasilnya fungsional dan konsisten dengan identitas brand.", "How I work": "Cara saya bekerja", "Client research": "Riset kebutuhan klien", "Sketching": "Sketsa", "Concept development": "Pengembangan konsep", "Final asset delivery": "Penyerahan aset final"};
   var orig=new WeakMap();
   function norm(s){return s.replace(/\s+/g,' ').trim();}
   function nodes(){
@@ -911,6 +757,18 @@
   if(!lang) lang=(navigator.language||'').toLowerCase().indexOf('id')===0?'id':'en';
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang);});});
   apply(lang);
+})();
+</script>
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), panel=document.getElementById('navpanel');
+  if(!btn||!panel) return;
+  function set(open){panel.classList.toggle('open',open); btn.setAttribute('aria-expanded',open?'true':'false'); document.body.classList.toggle('nav-open',open);}
+  btn.addEventListener('click',function(e){e.stopPropagation(); set(!panel.classList.contains('open'));});
+  panel.addEventListener('click',function(e){if(e.target.closest('a')) set(false);});
+  document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!e.target.closest('.topbar')) set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>900) set(false);});
 })();
 </script>
 </body>
